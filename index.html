@@ -1,18 +1,86 @@
 
- своего мастера
-Выбери город и услугу
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мастера.kz — Ремонт телефонов</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
+header{background:#123b70;color:white;padding:24px 18px}
+header h1{margin:0;font-size:30px}
+header p{margin:8px 0 0}
+main{max-width:850px;margin:auto;padding:20px}
+.box{background:white;padding:20px;border-radius:15px;margin-bottom:16px}
+h2{margin-top:0;color:#123b70}
+select,input{width:100%;padding:14px;margin:8px 0;border:1px solid #ccd5e2;border-radius:9px;font-size:16px}
+button{width:100%;padding:15px;background:#1674dc;color:white;border:0;border-radius:9px;font-size:17px;font-weight:bold}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.service{background:#edf4ff;padding:16px;border-radius:10px;text-align:center}
+footer{text-align:center;padding:25px;color:#68758a}
+</style>
+</head>
+<body>
+<header>
+<h1>Мастера.kz</h1>
+<p>Найди своего мастера в Казахстане!</p>
+</header>
+<main>
+<div class="box">
+<h2>Найти мастера</h2>
+<select id="city">
+<option value="">Выбери город</option>
+<option>Алматы</option>
+<option>Астана</option>
+<option>Шымкент</option>
+<option>Караганда</option>
+<option>Актобе</option>
+<option>Другой город</option>
+</select>
+<select id="service">
+<option value="">Выбери услугу</option>
+<option>Ремонт телефонов</option>
+<option>Замена батареи</option>
+<option>Замена дисплея</option>
+<option>Ремонт плат</option>
+</select>
+<button onclick="search()">Найти мастера</button>
+</div>
+<div class="box">
+<h2>Наши услуги</h2>
+<div class="services">
+<div class="service">📱<br>Ремонт телефонов</div>
+<div class="service">🔋<br>Замена батареи</div>
+<div class="service">📲<br>Замена дисплея</div>
+<div class="service">🔧<br>Ремонт плат</div>
+</div>
+</div>
+<div class="box" id="results">
+<h2>Мастера Казахстана</h2>
+<p>Пока нет объявлений. Скоро здесь появятся мастера!</p>
+</div>
+<div class="box">
+<h2>Вы мастер?</h2>
+<p>Разместите свою рекламу и находите новых клиентов по всему Казахстану!</p>
+<button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">＋ Разместить объявление</button>
+</div>
+<div class="box" id="contact">
+<h2>Размещение рекламы</h2>
+<p>Скоро здесь появится форма для мастеров.</p>
+</div>
+</main>
+<footer>© 2026 Мастера.kz</footer>
+<script>
+function search(){
+let city=document.getElementById('city').value;
+let service=document.getElementById('service').value;
+if(!city||!service){alert('Выбери город и услугу');return;}
+document.getElementById('results').scrollIntoView({behavior:'smooth'});
+alert('Поиск: '+service+', город '+city+'. Скоро появятся объявления мастеров!');
+}
+</script>
+</body>
+</html>
 
-Город: Алматы, Астана, Шымкент...
  
-Все услуги
- Найти мастера
-📱 Ремонт телефонов
-🔋 Замена батареи
-🖥️ Замена дисплея
-🔧 Ремонт плат
-Мастера Казахстана
-Пока здесь нет объявлений. Скоро появятся мастера!
-Вы мастер по ремонту телефонов?
-Разместите свою рекламу и находите новых клиентов по всему Казахстану!
-
-➕ Разместить объявление
